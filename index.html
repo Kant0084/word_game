@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>字斗场</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="arena-shell">
+      <section class="arena-stage" aria-label="字斗场">
+        <div class="stage-top">
+          <div>
+            <p class="eyebrow">Name Battle</p>
+            <h1>字斗场</h1>
+          </div>
+          <button class="icon-button" id="soundToggle" type="button" aria-label="切换音效" title="切换音效">♪</button>
+        </div>
+
+        <div class="fighters" aria-live="polite">
+          <article class="fighter fighter-left" id="leftCard">
+            <div class="avatar" id="leftAvatar">
+              <span id="leftInitial">侠</span>
+            </div>
+            <div class="fighter-name-row">
+              <input id="leftName" maxlength="12" value="林半夏" aria-label="左侧名字" />
+              <button class="mini-button" id="leftRandom" type="button" title="随机名字">↻</button>
+            </div>
+            <div class="title" id="leftTitle">待入场</div>
+            <div class="hp-frame">
+              <div class="hp-bar" id="leftHp"></div>
+            </div>
+            <div class="stats" id="leftStats"></div>
+          </article>
+
+          <div class="versus">
+            <canvas id="sigilCanvas" width="220" height="220" aria-hidden="true"></canvas>
+            <button class="battle-button" id="fightButton" type="button">开战</button>
+            <button class="ghost-button" id="quickButton" type="button">速战</button>
+          </div>
+
+          <article class="fighter fighter-right" id="rightCard">
+            <div class="avatar" id="rightAvatar">
+              <span id="rightInitial">客</span>
+            </div>
+            <div class="fighter-name-row">
+              <input id="rightName" maxlength="12" value="陆惊鸿" aria-label="右侧名字" />
+              <button class="mini-button" id="rightRandom" type="button" title="随机名字">↻</button>
+            </div>
+            <div class="title" id="rightTitle">待入场</div>
+            <div class="hp-frame">
+              <div class="hp-bar" id="rightHp"></div>
+            </div>
+            <div class="stats" id="rightStats"></div>
+          </article>
+        </div>
+
+        <section class="odds-panel" aria-label="战局走势">
+          <div class="odds-labels">
+            <span id="leftOdds">50%</span>
+            <span>气势</span>
+            <span id="rightOdds">50%</span>
+          </div>
+          <div class="odds-track">
+            <div class="odds-left" id="oddsLeft"></div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <div class="tabs" role="tablist" aria-label="信息面板">
+          <button class="tab active" id="logTab" type="button">战报</button>
+          <button class="tab" id="historyTab" type="button">记录</button>
+        </div>
+        <div class="log-panel" id="logPanel" aria-live="polite"></div>
+        <div class="history-panel hidden" id="historyPanel"></div>
+      </aside>
+    </main>
+
+    <script src="game.js?v=2"></script>
+  </body>
+</html>
